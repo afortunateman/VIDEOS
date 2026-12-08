@@ -10,6 +10,7 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    timeout-minutes: 40
     defaults:
       run:
         working-directory: it-notice-tracker/helper
@@ -25,10 +26,13 @@ jobs:
 
       - name: Server tests
         working-directory: it-notice-tracker/server
+        timeout-minutes: 5
         run: python -m pytest -q
 
       - name: Helper tests (end-to-end run uses the Edge that ships with Windows)
-        run: python -m pytest -q
+        timeout-minutes: 12
+        # faulthandler prints every thread's stack if a test hangs for more than 4 minutes
+        run: python -m pytest -v -s -o faulthandler_timeout=240 -o log_cli=true -o log_cli_level=INFO
 
       - name: Build ITNoticeHelper.exe
         run: >
