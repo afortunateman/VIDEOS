@@ -309,6 +309,7 @@ class Portal:
                 if not btn.count() or not btn.is_visible():
                     continue
                 before = len(capture.pdfs)
+                pages_before = list(page.context.pages)
                 try:
                     with page.expect_download(timeout=20000) as dl:
                         btn.click()
@@ -321,9 +322,14 @@ class Portal:
                     if len(capture.pdfs) > before:  # opened inline instead of downloading
                         return capture.pdfs[-1][1]
                 finally:
-                    for p in page.context.pages:  # close PDF pop-ups
-                        if p is not page:
-                            p.close()
+                    # close only tabs this click opened (PDF viewers); don't wait on them: on Windows Edge a
+                    # waiting close() of a download tab can hang forever
+                    for p in page.context.pages:
+                        if p not in pages_before and p != page:
+                            try:
+                                p.close(run_before_unload=True)
+                            except Exception:
+                                pass
             return None
         return None
 
