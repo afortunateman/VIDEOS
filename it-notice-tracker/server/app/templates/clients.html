@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Clients</h1>
+<p class="muted">Clients appear here after the helper syncs them. Their portal passwords stay on the office PC and are never sent here.</p>
+<table>
+  <tr><th>Client</th><th>PAN</th><th>Open</th><th>Overdue</th><th>Last sync</th><th>Status</th></tr>
+  {% for r in rows %}
+  <tr>
+    <td><a href="/?view=open&client={{ r.id }}">{{ r.name or '-' }}</a></td>
+    <td class="mono">{{ r.pan }}</td>
+    <td>{{ r.open }}</td>
+    <td>{% if r.overdue %}<span class="pill red">{{ r.overdue }}</span>{% else %}0{% endif %}</td>
+    <td>{{ r.last_sync_at.strftime('%d %b %Y %H:%M') ~ ' UTC' if r.last_sync_at else 'never' }}</td>
+    <td>{% if r.last_status == 'ok' %}<span class="pill green">ok</span>
+        {% elif r.last_status == 'never' %}<span class="muted">-</span>
+        {% else %}<span class="pill {{ 'amber' if r.last_status == 'manual_login_required' else 'red' }}">{{ r.last_status|replace('_',' ') }}</span><br><small>{{ r.last_error[:200] }}</small>{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="6" class="muted">No clients yet.</td></tr>{% endfor %}
+</table>
+{% endblock %}

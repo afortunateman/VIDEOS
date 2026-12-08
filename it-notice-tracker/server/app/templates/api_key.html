@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card" style="max-width:640px;margin:40px auto">
+  <h1>Your helper API key</h1>
+  <p>Paste this into the Local Helper on your office PC. It is shown only once; you can make a new one later under <b>Helper &amp; email</b>.</p>
+  <p class="mono card" style="background:#fafafa">{{ api_key }}</p>
+  <p><a class="btn" href="/">Go to the dashboard</a></p>
+</div>
+{% endblock %}

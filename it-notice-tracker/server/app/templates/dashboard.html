@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block body %}
+{% set t = today() %}
+{% if attention %}
+<div class="alert amber">
+  <b>{{ attention|length }} client(s) need attention:</b>
+  {% for a in attention %}{{ a.name or a.pan }} ({{ a.last_status|replace('_',' ') }}){{ ", " if not loop.last }}{% endfor %}.
+  Clients with Aadhaar OTP / EVC login or a captcha must be logged into by hand: open the helper and choose "Sync now (show browser)".
+</div>
+{% endif %}
+<div class="stats">
+  <a class="card stat" href="/?view=overdue" style="text-decoration:none;color:inherit"><div class="n" style="color:var(--red)">{{ counts.overdue }}</div><div class="l">Overdue</div></a>
+  <a class="card stat" href="/?view=due_soon" style="text-decoration:none;color:inherit"><div class="n" style="color:var(--amber)">{{ counts.due_soon }}</div><div class="l">Due in {{ due_soon_days }} days</div></a>
+  <a class="card stat" href="/?view=new" style="text-decoration:none;color:inherit"><div class="n" style="color:var(--accent)">{{ counts.new }}</div><div class="l">New in last 24 h</div></a>
+  <a class="card stat" href="/?view=open" style="text-decoration:none;color:inherit"><div class="n">{{ counts.open }}</div><div class="l">Open notices</div></a>
+</div>
+<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+  <div class="tabs" style="margin:0">
+    {% for key, label in [('open','Open'),('overdue','Overdue'),('due_soon','Due soon'),('new','New'),('responded','Responded'),('all','All')] %}
+    <a href="/?view={{ key }}{% if q %}&q={{ q|urlencode }}{% endif %}{% if client %}&client={{ client }}{% endif %}" class="{{ 'on' if view == key }}">{{ label }}</a>
+    {% endfor %}
+  </div>
+  <form method="get" style="flex:1;min-width:220px;display:flex;gap:6px">
+    <input type="hidden" name="view" value="{{ view }}">
+    {% if client %}<input type="hidden" name="client" value="{{ client }}">{% endif %}
+    <input type="search" name="q" value="{{ q }}" placeholder="Search client, PAN, DIN, section, AY">
+    <button>Search</button>
+  </form>
+  <a class="btn" href="/export.csv?view={{ view }}&q={{ q|urlencode }}{% if client %}&client={{ client }}{% endif %}">Export CSV</a>
+</div>
+{% if client_name is not none %}<p>Showing notices for <b>{{ client_name }}</b> · <a href="/?view={{ view }}">show all clients</a></p>{% endif %}
+<table>
+  <tr><th>Client</th><th>Section / proceeding</th><th class="hide-sm">AY</th><th class="hide-sm">Issued</th><th>Due</th><th class="hide-sm">DIN</th><th></th></tr>
+  {% for r in rows %}
+  {% set overdue = r.due_date and r.due_date < t and not r.responded %}
+  {% set soon = r.due_date and not overdue and (r.due_date - t).days <= due_soon_days and not r.responded %}
+  <tr class="{{ 'overdue' if overdue }}{{ 'soon' if soon }}{{ ' done' if r.responded }}">
+    <td><a href="/?view={{ view }}&client={{ r.client_id }}">{{ r.client_name or '-' }}</a><br><small class="mono">{{ r.pan }}</small></td>
+    <td><b>{{ r.section or '-' }}</b>{% if r.first_seen_at and (r.first_seen_at.date() >= t) %} <span class="pill blue">new</span>{% endif %}<br><small>{{ r.proceeding }}{% if r.portal_status %} · {{ r.portal_status }}{% endif %}</small></td>
+    <td class="hide-sm">{{ r.assessment_year }}</td>
+    <td class="hide-sm">{{ r.issue_date.strftime('%d %b %Y') if r.issue_date else '-' }}</td>
+    <td>{% if r.due_date %}{{ r.due_date.strftime('%d %b %Y') }}<br>
+      {% if r.responded %}<span class="pill green">responded</span>
+      {% elif overdue %}<span class="pill red">{{ (t - r.due_date).days }} d overdue</span>
+      {% elif soon %}<span class="pill amber">{{ (r.due_date - t).days }} d left</span>{% endif %}
+      {% else %}-{% endif %}</td>
+    <td class="hide-sm mono">{{ r.din }}</td>
+    <td style="white-space:nowrap">
+      {% if r.pdf_path %}<a class="btn" href="/notices/{{ r.id }}/pdf" target="_blank">PDF</a>{% endif %}
+      <form method="post" action="/notices/{{ r.id }}/responded" class="inline">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="back" value="{{ request.url.path }}?{{ request.url.query }}">
+        <button title="Mark whether you have replied to this notice">{{ 'Reopen' if r.responded else 'Mark responded' }}</button>
+      </form>
+    </td>
+  </tr>
+  {% else %}
+  <tr><td colspan="7" class="muted" style="padding:30px;text-align:center">
+    {% if last_sync %}No notices in this view.{% else %}No data yet. Install the Local Helper on an office PC, add your clients and run a sync.{% endif %}
+  </td></tr>
+  {% endfor %}
+</table>
+<p class="muted">Last helper sync: {{ last_sync.strftime('%d %b %Y %H:%M') ~ ' UTC' if last_sync else 'never' }}</p>
+{% endblock %}

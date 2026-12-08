@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Helper &amp; email</h1>
+{% if msg %}<div class="alert {{ 'red' if msg.startswith('Could') else 'green' }}">{{ msg }}</div>{% endif %}
+<div class="card" style="margin-bottom:16px">
+  <h3 style="margin-top:0">Local Helper connection</h3>
+  <p>Server address to enter in the helper: <span class="mono">{{ public_url }}</span></p>
+  {% if new_key %}
+    <div class="alert amber">New API key (shown once; the old key stops working now):<br><span class="mono">{{ new_key }}</span></div>
+  {% else %}
+    <p>Current API key starts with <span class="mono">{{ firm.api_key_prefix }}…</span></p>
+  {% endif %}
+  <form method="post" action="/settings/rotate-key" onsubmit="return confirm('Make a new key? Helpers using the old key will stop syncing until you paste the new one.')">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><button>Make a new API key</button>
+  </form>
+</div>
+<div class="card" style="margin-bottom:16px">
+  <h3 style="margin-top:0">Daily summary email</h3>
+  {% if not smtp_configured %}<div class="alert amber">Email is not configured on the server (set SMTP_HOST etc.), so no digests will be sent.</div>{% endif %}
+  <p>Sent every morning to <b>{{ firm.email }}</b> and the addresses below, when there is something to report.</p>
+  <form method="post" action="/settings/digest">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <p><input type="text" name="digest_emails" value="{{ firm.digest_emails }}" placeholder="partner@firm.in, staff@firm.in"></p>
+    <button class="primary">Save</button>
+  </form>
+  <p>
+    <a class="btn" href="/digest-preview" target="_blank">Preview today's email</a>
+    <form method="post" action="/settings/send-digest" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><button>Send it now</button></form>
+  </p>
+</div>
+<div class="card">
+  <h3 style="margin-top:0">Recent syncs</h3>
+  <table>
+    <tr><th>When (UTC)</th><th>PAN</th><th>Status</th><th>Seen</th><th>New</th><th>Helper</th></tr>
+    {% for r in runs %}
+    <tr><td>{{ r.at.strftime('%d %b %H:%M') }}</td><td class="mono">{{ r.pan }}</td>
+        <td>{{ r.status|replace('_',' ') }}{% if r.error %}<br><small>{{ r.error[:160] }}</small>{% endif %}</td>
+        <td>{{ r.notices_seen }}</td><td>{{ r.notices_new }}</td><td>{{ r.helper_version }}</td></tr>
+    {% else %}<tr><td colspan="6" class="muted">No syncs yet.</td></tr>{% endfor %}
+  </table>
+</div>
+{% endblock %}

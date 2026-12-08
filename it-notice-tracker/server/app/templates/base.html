@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}IT Notice Tracker{% endblock %}</title>
+<style>
+  :root { --ink:#1f2328; --muted:#656d76; --line:#e5e7eb; --bg:#f7f7f8; --accent:#1d4ed8;
+          --red:#b91c1c; --red-bg:#fef2f2; --amber:#b45309; --amber-bg:#fffbeb; --green:#15803d; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .bar { max-width:1200px; margin:0 auto; padding:12px 20px; display:flex; gap:20px; align-items:center; }
+  .brand { font-weight:700; }
+  nav a { color:var(--muted); text-decoration:none; margin-right:14px; }
+  nav a.on, nav a:hover { color:var(--ink); }
+  .spacer { flex:1; }
+  main { max-width:1200px; margin:0 auto; padding:20px; }
+  h1 { font-size:20px; margin:0 0 16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px; }
+  table { width:100%; border-collapse:collapse; background:#fff; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--muted); font-weight:600; background:#fafafa; }
+  small, .muted { color:var(--muted); }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:12px; word-break:break-all; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; font-weight:600; }
+  .red { color:var(--red); background:var(--red-bg); } .amber { color:var(--amber); background:var(--amber-bg); }
+  .green { color:var(--green); background:#f0fdf4; } .blue { color:var(--accent); background:#eff6ff; }
+  tr.overdue td:first-child { box-shadow: inset 3px 0 var(--red); }
+  tr.soon td:first-child { box-shadow: inset 3px 0 var(--amber); }
+  tr.done { opacity:.55; }
+  button, .btn { font:inherit; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; color:var(--ink); text-decoration:none; display:inline-block; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  input[type=text], input[type=email], input[type=password], input[type=search], textarea { font:inherit; padding:7px 10px; border:1px solid #d0d7de; border-radius:6px; width:100%; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .tabs a { padding:6px 12px; border-radius:6px; text-decoration:none; color:var(--ink); background:#fff; border:1px solid var(--line); }
+  .tabs a.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+  .stat .n { font-size:26px; font-weight:700; } .stat .l { color:var(--muted); font-size:12px; }
+  .alert { padding:10px 14px; border-radius:8px; margin-bottom:14px; }
+  form.inline { display:inline; }
+  @media (max-width:800px){ .stats{grid-template-columns:repeat(2,1fr);} .hide-sm{display:none;} }
+</style>
+</head>
+<body>
+{% if firm and firm.id %}
+<header><div class="bar">
+  <span class="brand">IT Notice Tracker</span>
+  <nav>
+    <a href="/" class="{{ 'on' if request.url.path == '/' }}">Notices</a>
+    <a href="/clients" class="{{ 'on' if request.url.path == '/clients' }}">Clients</a>
+    <a href="/settings" class="{{ 'on' if request.url.path.startswith('/settings') }}">Helper &amp; email</a>
+  </nav>
+  <span class="spacer"></span>
+  <span class="muted">{{ firm.name }}</span>
+  <form method="post" action="/logout" class="inline"><button>Log out</button></form>
+</div></header>
+{% endif %}
+<main>{% block body %}{% endblock %}</main>
+</body>
+</html>

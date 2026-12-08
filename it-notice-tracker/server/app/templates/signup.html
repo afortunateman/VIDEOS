@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card" style="max-width:420px;margin:60px auto">
+  <h1>Create your firm's account</h1>
+  {% if error %}<div class="alert red">{{ error }}</div>{% endif %}
+  <form method="post" action="/signup">
+    <p><label>Firm name<br><input type="text" name="name" required></label></p>
+    <p><label>Email (also gets the daily summary)<br><input type="email" name="email" required></label></p>
+    <p><label>Password<br><input type="password" name="password" minlength="8" required></label></p>
+    <button class="primary" type="submit">Create account</button>
+  </form>
+</div>
+{% endblock %}
