@@ -20,6 +20,26 @@ that PC**: the server only receives PAN, client name and the notice details.
 
 ![Dashboard](docs/dashboard.png)
 
+## Try it on your Windows PC (about 10 minutes)
+
+1. **Get the helper.** On GitHub, open the repo's **Actions** tab → **IT Notice Helper (Windows build)** → the latest
+   green run → download **ITNoticeHelper-windows** under *Artifacts*. Unzip it to get `ITNoticeHelper.exe`.
+   Every push rebuilds it automatically. Windows may warn that the file is unsigned: click **More info → Run anyway**.
+2. **Start the dashboard on the same PC.** Install Python from python.org (tick *Add python.exe to PATH*),
+   download this repo (*Code → Download ZIP*), and double-click `it-notice-tracker\server\start_local.bat`.
+   The first time, it asks for your firm name, email and a password, then prints an **API key**.
+   The dashboard opens at http://localhost:8000.
+3. **Connect the helper.** Run `ITNoticeHelper.exe`. In the window that opens, enter server address
+   `http://localhost:8000` and paste the API key → **Save & test**.
+4. **Add one client** (your own PAN is a good first test), select it and click **Sync selected (show browser)**.
+   Watch Edge log in. Notices appear on the dashboard.
+
+To check that the helper can start Edge, open Command Prompt in the folder and run
+`ITNoticeHelper.exe selftest`. If the first real sync doesn't find your notices, see
+[When the portal changes](#3-when-the-portal-changes).
+
+Once you're happy, host the dashboard somewhere permanent (section 1) so the daily email works when your PC is off.
+
 ## What's here
 
 | Folder | What it is |
