@@ -1,0 +1,56 @@
+name: IT Notice Helper (Windows build)
+
+on:
+  push:
+    paths:
+      - "it-notice-tracker/**"
+      - ".github/workflows/it-notice-helper-windows.yml"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: it-notice-tracker/helper
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Server tests
+        working-directory: it-notice-tracker/server
+        run: python -m pytest -q
+
+      - name: Helper tests (end-to-end run uses the Edge that ships with Windows)
+        run: python -m pytest -q
+
+      - name: Build ITNoticeHelper.exe
+        run: >
+          pyinstaller --noconfirm --onefile --windowed --name ITNoticeHelper
+          --collect-submodules keyring.backends --hidden-import pystray._win32
+          run_helper.py
+
+      - name: Smoke-test the packaged .exe (starts Edge through the bundled Playwright driver)
+        shell: pwsh
+        run: |
+          $env:ITNH_HOME = "$env:RUNNER_TEMP\itnh-selftest"
+          $p = Start-Process -FilePath dist\ITNoticeHelper.exe -ArgumentList "selftest" -Wait -PassThru
+          Get-Content "$env:ITNH_HOME\helper.log" -ErrorAction SilentlyContinue
+          if ($p.ExitCode -ne 0) { throw "selftest failed with exit code $($p.ExitCode)" }
+          if ((Get-Content "$env:ITNH_HOME\selftest.txt") -ne "ok") { throw "selftest did not report ok" }
+          $hash = (Get-FileHash dist\ITNoticeHelper.exe -Algorithm SHA256).Hash.ToLower()
+          "SHA256: $hash" | Tee-Object -FilePath dist\SHA256.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ITNoticeHelper-windows
+          path: |
+            it-notice-tracker/helper/dist/ITNoticeHelper.exe
+            it-notice-tracker/helper/dist/SHA256.txt
+          retention-days: 30

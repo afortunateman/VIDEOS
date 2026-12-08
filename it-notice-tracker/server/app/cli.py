@@ -1,6 +1,7 @@
 """Admin commands.
 
   python -m app.cli create-firm "Sharma & Associates" ca@example.com 'password'
+  python -m app.cli create-firm           # asks for the details instead
   python -m app.cli rotate-key ca@example.com
   python -m app.cli send-digests          # for an external cron instead of the built-in scheduler
 """
@@ -15,6 +16,12 @@ from .db import firms, make_engine
 def main(argv: list[str]) -> int:
     from .main import create_firm, rotate_api_key
     engine = make_engine()
+    if argv == ["create-firm"]:
+        import getpass
+        name = input("Firm name: ").strip()
+        email = input("Your email (dashboard login + daily summary): ").strip()
+        pwd = getpass.getpass("Choose a dashboard password: ")
+        argv = ["create-firm", name, email, pwd]
     if len(argv) == 4 and argv[0] == "create-firm":
         _, key = create_firm(engine, argv[1], argv[2], argv[3])
         print(f"Firm created. Helper API key (shown once, paste it into the helper):\n{key}")

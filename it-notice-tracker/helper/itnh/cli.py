@@ -4,13 +4,33 @@ from __future__ import annotations
 import argparse
 import getpass
 import logging
+import os
 import sys
 
 from . import __version__, autostart, secrets
 from .config import Client, Settings, app_dir, load_clients, normalise_pan, save_clients
 
 
+def _fix_windowed_streams() -> None:
+    """The .exe is built --windowed (no console flash for the tray app), so stdout/stderr are None.
+    When started from a Command Prompt, attach to it so CLI output shows; otherwise discard output."""
+    if sys.stdout is not None and sys.stderr is not None:
+        return
+    attached = False
+    if sys.platform == "win32":
+        import ctypes
+        attached = bool(ctypes.windll.kernel32.AttachConsole(-1))  # ATTACH_PARENT_PROCESS
+    if attached:
+        sys.stdout = open("CONOUT$", "w", buffering=1, encoding="utf-8", errors="replace")
+        sys.stderr = sys.stdout
+        sys.stdin = open("CONIN$", "r")
+        print()
+    else:
+        sys.stdout = sys.stderr = open(os.devnull, "w")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _fix_windowed_streams()
     p = argparse.ArgumentParser(prog="itnh", description="IT Notice Helper " + __version__)
     sub = p.add_subparsers(dest="cmd")
     s = sub.add_parser("setup", help="connect to your dashboard")
@@ -25,6 +45,7 @@ def main(argv: list[str] | None = None) -> int:
     y.add_argument("--pan"); y.add_argument("--show-browser", action="store_true")
     y.add_argument("--debug", action="store_true", help="save portal JSON + screenshots in the helper folder")
     sub.add_parser("tray"); sub.add_parser("gui")
+    sub.add_parser("selftest", help="check that a browser can be started (exit code 0 = ok)")
     au = sub.add_parser("autostart"); au.add_argument("state", choices=["on", "off"])
     args = p.parse_args(argv)
 
@@ -81,6 +102,18 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "gui":
         from .gui import main as gui_main
         gui_main()
+    elif args.cmd == "selftest":
+        from playwright.sync_api import sync_playwright
+        from .runner import launch_browser
+        with sync_playwright() as pw:
+            browser = launch_browser(pw, Settings.load(), headless=True)
+            page = browser.new_page()
+            page.set_content("<h1 id=x>ok</h1>")
+            ok = page.inner_text("#x") == "ok"
+            print("Browser:", browser.browser_type.name, browser.version, "OK" if ok else "FAILED")
+            browser.close()
+        (app_dir() / "selftest.txt").write_text("ok" if ok else "failed")
+        return 0 if ok else 1
     elif args.cmd == "autostart":
         print(autostart.install() if args.state == "on" else autostart.uninstall())
     return 0

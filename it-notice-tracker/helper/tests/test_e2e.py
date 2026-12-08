@@ -28,10 +28,14 @@ def serve(app, port):
     raise RuntimeError("server did not start")
 
 
-@pytest.mark.skipif(not os.path.exists(CHROMIUM), reason="needs a Chromium binary")
+HAVE_CHROMIUM = os.path.exists(CHROMIUM)
+
+
+@pytest.mark.skipif(not HAVE_CHROMIUM and sys.platform != "win32", reason="needs Chromium, or Edge on Windows")
 def test_full_sync(tmp_path, monkeypatch):
     monkeypatch.setenv("ITNH_HOME", str(tmp_path / "helper"))
-    monkeypatch.setenv("ITNH_CHROMIUM_PATH", CHROMIUM)
+    if HAVE_CHROMIUM:
+        monkeypatch.setenv("ITNH_CHROMIUM_PATH", CHROMIUM)
     monkeypatch.setenv("ITN_NO_DEFAULT_APP", "1")
     import itnh.secrets as sec
     monkeypatch.setattr(sec, "_INSECURE", True)
@@ -52,7 +56,7 @@ def test_full_sync(tmp_path, monkeypatch):
     from itnh.config import Client, Settings, save_clients
     from itnh.runner import run_sync
     st = Settings(server_url=f"http://127.0.0.1:{srv_port}", portal_url=f"http://127.0.0.1:{portal_port}/iec/foservices/",
-                  browser_channel="", pause_between_clients_s=[0, 0], reuse_sessions=False)
+                  browser_channel="" if HAVE_CHROMIUM else "msedge", pause_between_clients_s=[0, 0], reuse_sessions=False)
     st.save()
     secrets.set_secret("api_key", key)
     save_clients([Client("ABCDE1234F", "Ravi Kumar"), Client("OTPPP1234P", "OTP Person"), Client("WRONG1234W", "Bad Pwd")])
