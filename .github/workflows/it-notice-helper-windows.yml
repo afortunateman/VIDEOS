@@ -7,6 +7,9 @@ on:
       - ".github/workflows/it-notice-helper-windows.yml"
   workflow_dispatch:
 
+permissions:
+  contents: write   # to publish the download on the Releases page
+
 jobs:
   build:
     runs-on: windows-latest
@@ -58,3 +61,25 @@ jobs:
             it-notice-tracker/helper/dist/ITNoticeHelper.exe
             it-notice-tracker/helper/dist/SHA256.txt
           retention-days: 30
+
+      - name: Zip the project (dashboard + helper source) for download
+        shell: pwsh
+        working-directory: .
+        run: Compress-Archive -Path it-notice-tracker -DestinationPath it-notice-tracker/helper/dist/it-notice-tracker.zip
+
+      - name: Publish as a direct download (Releases page)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: helper-latest
+          name: IT Notice Helper (latest build)
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          body: |
+            Download **ITNoticeHelper.exe** below and run it.
+            Windows may warn the file is unsigned: click More info -> Run anyway.
+            **it-notice-tracker.zip** has the dashboard: unzip it and double-click server\start_local.bat.
+            Built from ${{ github.sha }}.
+          files: |
+            it-notice-tracker/helper/dist/ITNoticeHelper.exe
+            it-notice-tracker/helper/dist/SHA256.txt
+            it-notice-tracker/helper/dist/it-notice-tracker.zip
