@@ -191,7 +191,6 @@ def header(depth, home=False):
     <a class="brand" href="{top}" aria-label="B. Thanu Pillai &amp; Co., Chartered Accountants: {label}">
       <b>B. THANU PILLAI &amp; CO.</b>
       <small>CHARTERED ACCOUNTANTS</small>
-      <i class="estd">ESTD. 1977</i>
     </a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Primary">
