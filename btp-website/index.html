@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chartered Accountants in Nagercoil | B. Thanu Pillai &amp; Co. | Audit, Income Tax &amp; GST</title>
-<meta name="description" content="B. Thanu Pillai & Co., Chartered Accountants, Nagercoil, Kanyakumari District. Statutory, tax and bank audits, income tax and GST compliance, TDS, accounting, project reports, certification, and representation before income-tax and GST authorities, CIT(A) and ITAT.">
+<meta name="description" content="B. Thanu Pillai & Co., Chartered Accountants, Nagercoil, serving clients across India and NRIs abroad. Statutory, tax and bank audits, income tax and GST compliance, TDS, accounting, project reports, certification, and representation before income-tax and GST authorities, CIT(A) and ITAT.">
 <meta name="theme-color" content="#0E1D3F">
 <meta name="geo.region" content="IN-TN">
 <meta name="geo.placename" content="Nagercoil, Kanyakumari District">
@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://www.example.in/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="B. Thanu Pillai & Co. | Chartered Accountants, Nagercoil">
-<meta property="og:description" content="Audit, taxation, accounting and representation before tax authorities, Nagercoil, Kanyakumari District.">
+<meta property="og:description" content="Chartered Accountants in Nagercoil. Audit, income tax, GST and representation before tax authorities, for clients across India and NRIs abroad.">
 <meta property="og:url" content="https://www.example.in/">
 <meta property="og:image" content="https://www.example.in/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -33,10 +33,12 @@
   "@type": "AccountingService",
   "name": "B. Thanu Pillai & Co.",
   "alternateName": "B Thanu Pillai and Co, Chartered Accountants",
-  "description": "Firm of Chartered Accountants in Nagercoil, Kanyakumari District, Tamil Nadu, offering audit and assurance, income tax, GST, TDS, accounting, project reports, certification and representation before tax authorities.",
+  "description": "Firm of Chartered Accountants in Nagercoil, Kanyakumari District, Tamil Nadu, serving clients across India and NRIs abroad, offering audit and assurance, income tax, GST, TDS, accounting, project reports, certification and representation before tax authorities.",
   "url": "https://www.example.in/",
   "image": "https://www.example.in/assets/og-image.jpg",
   "telephone": "+91-4652-231306",
+  "email": "akulathooran@yahoo.co.in",
+  "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "10:00", "closes": "18:00"}],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "18, North Car Street, Near Head Post Office",
@@ -45,7 +47,7 @@
     "postalCode": "629001",
     "addressCountry": "IN"
   },
-  "areaServed": [{"@type": "City", "name": "Nagercoil"}, {"@type": "AdministrativeArea", "name": "Kanyakumari District"}, {"@type": "City", "name": "Marthandam"}, {"@type": "City", "name": "Thuckalay"}, {"@type": "City", "name": "Colachel"}, {"@type": "City", "name": "Kuzhithurai"}, {"@type": "State", "name": "Tamil Nadu"}],
+  "areaServed": [{"@type": "City", "name": "Nagercoil"}, {"@type": "AdministrativeArea", "name": "Kanyakumari District"}, {"@type": "City", "name": "Marthandam"}, {"@type": "City", "name": "Thuckalay"}, {"@type": "City", "name": "Colachel"}, {"@type": "City", "name": "Kuzhithurai"}, {"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}],
   "employee": [
     {"@type": "Person", "name": "A. Kulathooran Pillai", "jobTitle": "Partner", "honorificSuffix": "FCA"},
     {"@type": "Person", "name": "Padhmanabhan Ramesh", "jobTitle": "Partner", "honorificSuffix": "FCA"}
@@ -64,7 +66,7 @@
    "name": "Where is B. Thanu Pillai & Co. located?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Our office is at 18, North Car Street, near the Head Post Office, Nagercoil 629 001, Kanyakumari District, Tamil Nadu. We serve clients across the district, and non-resident and out-of-town clients remotely."
+    "text": "Our office is at 18, North Car Street, near the Head Post Office, Nagercoil 629 001, Kanyakumari District, Tamil Nadu. We serve clients across India and NRIs abroad. Most work, from returns to replies and hearings, is handled online, so clients outside Nagercoil can work with us by phone and email."
    }
   },
   {
@@ -240,6 +242,13 @@ ul{margin:0;padding:0;list-style:none}
 .principles p{color:var(--muted);font-size:.95rem}
 .num{font:600 .7rem/1 var(--caps);letter-spacing:.2em;color:var(--brass)}
 
+/* ---------- statement ---------- */
+.statement{padding:clamp(4rem,10vw,8rem) 0 clamp(5rem,11vw,9rem)}
+.statement-text{margin-top:1.8rem;font:500 clamp(1.9rem,4.3vw,3.7rem)/1.16 var(--serif);letter-spacing:-.01em;max-width:62rem}
+.js .statement-text span{opacity:.16;transition:opacity .5s var(--ease)}
+.js .statement-text span.lit{opacity:1}
+.statement-text span:nth-last-child(-n+2){font-style:italic;color:var(--ink-2)}
+
 /* ---------- services ---------- */
 .services{background:var(--card);border-block:1px solid var(--rule)}
 .svc-head-row{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:clamp(2.5rem,5vw,4rem)}
@@ -280,9 +289,16 @@ ul{margin:0;padding:0;list-style:none}
 .rep-bg{max-width:none!important;position:absolute;right:-18vw;top:-10vw;width:70vw;max-width:980px;color:#C9B68C;opacity:.08;pointer-events:none}
 .rep-top{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:end}
 .rep-top .h2{margin-top:1.4rem}
-.journey{margin:clamp(3.5rem,7vw,5.5rem) 0;position:relative}
+.notice-cta{margin-top:clamp(3rem,6vw,4.5rem);padding:clamp(1.6rem,3vw,2.4rem) 0;border-block:1px solid rgba(201,182,140,.35);display:flex;align-items:center;justify-content:space-between;gap:1.5rem 3rem;flex-wrap:wrap}
+.notice-cta p{font-family:var(--serif);font-size:clamp(1.7rem,3.4vw,3rem);line-height:1.1}
+.notice-cta span{display:block;color:rgba(246,242,233,.78);font-weight:500}
+.notice-cta strong{display:block;font-style:italic;font-weight:600;color:#C9B68C}
+.notice-cta .btn{--b:#C9B68C;color:var(--deep);flex:none}
+.notice-cta .btn::before{background:var(--paper)}
+.notice-cta .btn:hover{color:var(--deep)}
+.journey{margin:clamp(3rem,6vw,4.5rem) 0 clamp(3.5rem,7vw,5.5rem);position:relative}
 .journey ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1.5rem;position:relative}
-.track{position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(246,242,233,.18)}
+.track{position:absolute;left:9px;top:9px;width:0;height:1px;background:rgba(246,242,233,.18)}
 .track i{position:absolute;inset:0;background:#C9B68C;transform-origin:left;transform:scaleX(var(--p,0))}
 .journey li{position:relative;padding-top:2.6rem}
 .journey li::before{content:"";position:absolute;top:0;left:0;width:19px;height:19px;border-radius:50%;border:1px solid rgba(246,242,233,.35);background:var(--deep);transition:background .5s,border-color .5s,box-shadow .5s}
@@ -360,7 +376,9 @@ ul{margin:0;padding:0;list-style:none}
 .contact-card .h2{margin:1.4rem 0 1.4rem}
 .contact-card .h2 em{color:#C9B68C}
 .contact-card .lede{color:rgba(246,242,233,.72)}
-.addr{font-style:normal;display:grid;gap:1.6rem;align-content:start}
+.addr{font-style:normal;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 2rem;align-content:start;margin:0}
+.addr>div:first-child,.addr>div:nth-child(4){grid-column:1/-1}
+.addr a{overflow-wrap:anywhere}
 .addr dt{font:600 .62rem/1 var(--caps);letter-spacing:.26em;color:#C9B68C;margin-bottom:.55rem}
 .addr dd{margin:0;font-size:1.06rem;line-height:1.55}
 .addr a{text-decoration:none;border-bottom:1px solid rgba(246,242,233,.3);transition:border-color .3s}
@@ -372,7 +390,8 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- footer ---------- */
 .ftr{background:var(--deep);color:rgba(246,242,233,.75);padding:clamp(3.5rem,7vw,5rem) 0 2rem;font-size:.9rem}
 .ftr-top{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(2rem,5vw,4rem);align-items:center;padding-bottom:2.5rem;border-bottom:1px solid rgba(246,242,233,.12)}
-.ftr-top img{width:150px;height:auto}
+.ftr-badge{display:block;width:170px;background:var(--paper);border-radius:14px;padding:12px 14px 8px;box-shadow:0 0 0 1px rgba(201,182,140,.35),0 0 0 6px rgba(246,242,233,.04)}
+.ftr-badge img{width:100%;height:auto}
 .ftr .brand{color:var(--paper);justify-items:start}
 .ftr .brand b{font-size:1.3rem}
 .ftr .brand small{color:#C9B68C}
@@ -422,12 +441,13 @@ ul{margin:0;padding:0;list-style:none}
   .svc-body ul{columns:1;padding-left:3.6rem}
   .svc-note{padding-left:3.6rem}
   .journey ol{grid-template-columns:1fr;gap:0}
-  .track{left:9px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .track{width:1px;height:0}
   .track i{transform-origin:top;transform:scaleY(var(--p,0))}
   .journey li{padding:0 0 2rem 2.8rem}
   .forums,.partners-grid{grid-template-columns:1fr}
   .serve-grid{grid-template-columns:repeat(2,1fr)}
   .ftr-top{grid-template-columns:1fr}
+  .addr{grid-template-columns:1fr}
   .disclaimer{grid-template-columns:1fr}
 }
 @media (max-width:560px){
@@ -481,7 +501,7 @@ ul{margin:0;padding:0;list-style:none}
         <span class="l"><span>&amp; representation,</span></span>
         <span class="l"><span><em>under one roof.</em></span></span>
       </h1>
-      <p class="lede fade">A full-service chartered accountancy practice in Nagercoil for businesses, professionals, institutions and families across Kanyakumari District, from day-to-day bookkeeping to appeals before the Tribunal.</p>
+      <p class="lede fade">A full-service chartered accountancy practice in Nagercoil, serving clients across India and NRIs abroad. From a salaried employee with a Form 16 to the most complex company, and from bookkeeping to appeals before the Tribunal.</p>
       <div class="btns fade">
         <a class="btn" href="#services">Explore services <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
         <a class="btn ghost" href="#contact">Visit the office</a>
@@ -515,7 +535,7 @@ ul{margin:0;padding:0;list-style:none}
       <div class="practice-copy" data-reveal style="--d:.1s">
         <p>B. Thanu Pillai &amp; Co. is a firm of Chartered Accountants on North Car Street, Nagercoil, and carries the name of its founder.</p>
         <p>The firm is led by two Fellow Chartered Accountants, A. Kulathooran Pillai and Padhmanabhan Ramesh. Our work covers the full range of a chartered accountancy practice: audit and assurance, direct and indirect taxation, accounting, project finance, certification, and representation before income-tax and GST authorities through to the Appellate Tribunal.</p>
-        <p>We serve clients in Nagercoil and across Kanyakumari District, including Marthandam, Thuckalay, Colachel, Kuzhithurai and Kanyakumari, and work with non-resident clients wherever they are.</p>
+        <p>Our clients are in Nagercoil and across Kanyakumari District, in cities across India, and non-resident Indians abroad. Returns, replies and hearings now largely happen on the income-tax, GST and MCA portals, so we work with clients wherever they are.</p>
         <p>Many of our clients have been with us for years. The same team knows their books, their history with the department and their plans, and that continuity is how we prefer to work.</p>
       </div>
     </div>
@@ -527,13 +547,21 @@ ul{margin:0;padding:0;list-style:none}
   </div>
 </section>
 
+<!-- ======================= STATEMENT ======================= -->
+<section class="statement" aria-label="Our approach">
+  <div class="wrap">
+    <p class="eyebrow">Why it matters</p>
+    <p class="statement-text" data-words><span>Tax</span> <span>law</span> <span>changes</span> <span>every</span> <span>year,</span> <span>and</span> <span>a</span> <span>single</span> <span>wrong</span> <span>filing</span> <span>or</span> <span>a</span> <span>missed</span> <span>reply</span> <span>can</span> <span>cost</span> <span>far</span> <span>more</span> <span>than</span> <span>getting</span> <span>it</span> <span>right</span> <span>the</span> <span>first</span> <span>time.</span> <span>Your</span> <span>affairs</span> <span>deserve</span> <span>qualified</span> <span>Chartered</span> <span>Accountants</span> <span>who</span> <span>work</span> <span>with</span> <span>these</span> <span>laws</span> <span>every</span> <span>day,</span> <span>not</span> <span>guesswork.</span></p>
+  </div>
+</section>
+
 <!-- ======================= SERVICES ======================= -->
 <section class="section services engraved" id="services" aria-labelledby="services-title">
   <div class="wrap">
     <div class="svc-head-row" data-reveal>
       <div>
         <p class="eyebrow">Services</p>
-        <h2 class="h2" id="services-title">Everything a business <em>or family needs.</em></h2>
+        <h2 class="h2" id="services-title">From a Form 16 <em>to the most complex company.</em></h2>
       </div>
       <div class="svc-tools">
         <button class="chip" type="button" data-expand="all">Expand all</button>
@@ -544,7 +572,7 @@ ul{margin:0;padding:0;list-style:none}
     <div class="svc-list">
 
       <article class="svc open" id="audit">
-        <h3><button class="svc-btn" aria-expanded="true" aria-controls="svc-1"><span class="num">01</span><span class="svc-title">Audit &amp; Assurance</span><span class="svc-sum">Statutory, tax, bank, internal and special audits</span><span class="plus" aria-hidden="true"></span></button></h3>
+        <h3><button class="svc-btn" aria-expanded="true" aria-controls="svc-1"><span class="num">01</span><span class="svc-title">Audit &amp; Assurance</span><span class="svc-sum">Statutory, tax, bank and special-purpose audits</span><span class="plus" aria-hidden="true"></span></button></h3>
         <div class="svc-body" id="svc-1" role="region"><div><ul>
           <li>Statutory audit of companies under the Companies Act, 2013, including CARO reporting</li>
           <li>Tax audit under the Income-tax Act</li>
@@ -552,8 +580,6 @@ ul{margin:0;padding:0;list-style:none}
           <li>Audit of partnership firms and LLPs</li>
           <li>Audit of co-operative societies</li>
           <li>Audit of trusts, societies, schools, colleges, hospitals and religious institutions</li>
-          <li>Internal audit and management audit</li>
-          <li>Review of internal financial controls</li>
           <li>GST annual reconciliation and review</li>
           <li>Stock audits and physical verification of inventory</li>
           <li>FCRA audit and utilisation certification</li>
@@ -760,6 +786,11 @@ ul{margin:0;padding:0;list-style:none}
       <p class="lede" data-reveal style="--d:.1s">Chartered accountants are authorised representatives before income-tax and GST authorities, the Commissioner (Appeals) and the Appellate Tribunals. We handle the whole proceeding: reading the notice, building the record, drafting the reply and arguing the appeal.</p>
     </div>
 
+    <div class="notice-cta" data-reveal>
+      <p><span>Got a notice on the income-tax or GST portal?</span><strong>We've got it.</strong></p>
+      <a class="btn" href="#contact">Talk to us <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+    </div>
+
     <div class="journey" data-journey>
       <div class="track" aria-hidden="true"><i></i></div>
       <ol>
@@ -814,7 +845,7 @@ ul{margin:0;padding:0;list-style:none}
   <div class="wrap">
     <div data-reveal>
       <p class="eyebrow">Who We Work With</p>
-      <h2 class="h2" id="clients-title">Clients of every size, <em>across the district.</em></h2>
+      <h2 class="h2" id="clients-title">Clients across India, <em>and NRIs abroad.</em></h2>
     </div>
     <ul class="serve-grid">
       <li data-reveal><span class="num">01</span><b>Companies &amp; corporate groups</b></li>
@@ -894,7 +925,7 @@ ul{margin:0;padding:0;list-style:none}
       <p class="lede">General information only. Every case turns on its facts, so speak to us before acting.</p>
     </div>
     <div class="faq-list" data-reveal style="--d:.1s">
-      <details><summary>Where is B. Thanu Pillai &amp; Co. located?</summary><p>Our office is at 18, North Car Street, near the Head Post Office, Nagercoil 629 001, Kanyakumari District, Tamil Nadu. We serve clients across the district, and non-resident and out-of-town clients remotely.</p></details>
+      <details><summary>Where is B. Thanu Pillai &amp; Co. located?</summary><p>Our office is at 18, North Car Street, near the Head Post Office, Nagercoil 629 001, Kanyakumari District, Tamil Nadu. We serve clients across India and NRIs abroad. Most work, from returns to replies and hearings, is handled online, so clients outside Nagercoil can work with us by phone and email.</p></details>
       <details><summary>I have received an income-tax or GST notice. What should I do?</summary><p>Do not ignore it. Note the response due date, log in to the income-tax e-filing portal or the GST portal to read the full notice, and bring the notice with your returns, books and bank statements for the period. Many notices are resolved at the reply stage if the response is complete and documented, so an early reply matters.</p></details>
       <details><summary>Can a chartered accountant represent me before the ITAT?</summary><p>Yes. A chartered accountant holding a certificate of practice can act as your authorised representative before income-tax authorities, the Commissioner (Appeals) and the Income Tax Appellate Tribunal, and before GST authorities, the Appellate Authority and the GST Appellate Tribunal. Proceedings before the High Court and Supreme Court are argued by advocates.</p></details>
       <details><summary>Is a tax audit required for F&amp;O traders?</summary><p>It depends on your trading turnover and how you have declared income in earlier years. For futures and options, turnover is generally computed as the total of absolute profits and losses on each trade, not the contract value. We compute your turnover, check the thresholds and presumptive-taxation history, and tell you whether an audit applies before you file.</p></details>
@@ -913,14 +944,15 @@ ul{margin:0;padding:0;list-style:none}
       <div>
         <p class="eyebrow">Contact</p>
         <h2 class="h2" id="contact-title">Visit us on <em>North Car Street.</em></h2>
-        <p class="lede">Bring your notice, your books or your question. Call ahead and we will make sure the right partner is available to meet you.</p>
+        <p class="lede">Bring your notice, your books or your question. Call ahead and we will make sure the right partner is available. Clients outside Nagercoil and abroad can work with us entirely by phone and email.</p>
         <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=B.+Thanu+Pillai+%26+Co%2C+18+North+Car+Street%2C+Nagercoil+629001" target="_blank" rel="noopener">Get directions <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
       </div>
       <dl class="addr">
         <div><dt>OFFICE</dt><dd>18, North Car Street<br>Near Head Post Office<br>Nagercoil 629 001<br>Kanyakumari District, Tamil Nadu</dd></div>
         <div><dt>TELEPHONE</dt><dd><a href="tel:+914652231306">04652 231306</a><br><a href="tel:+914652227820">04652 227820</a></dd></div>
-        <div><dt>MOBILE</dt><dd><a href="tel:+919842122003">+91 98421 22003</a></dd></div>
-        <!-- Add when available: <div><dt>EMAIL</dt><dd><a href="mailto:office@your-domain.in">office@your-domain.in</a></dd></div> -->
+        <div><dt>MOBILE</dt><dd><a href="tel:+918870641203">+91 88706 41203</a></dd></div>
+        <div><dt>EMAIL</dt><dd><a href="mailto:akulathooran@yahoo.co.in">akulathooran@yahoo.co.in</a><br><a href="mailto:bthanupillaiandco@gmail.com">bthanupillaiandco@gmail.com</a></dd></div>
+        <div><dt>OFFICE HOURS</dt><dd>Monday to Saturday<br>10:00 am – 6:00 pm</dd></div>
       </dl>
     </div>
   </div>
@@ -931,7 +963,7 @@ ul{margin:0;padding:0;list-style:none}
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr-top">
-      <img src="assets/emblem-light-sm.webp" width="420" height="324" alt="" loading="lazy" decoding="async">
+      <span class="ftr-badge"><img src="assets/emblem-sm.webp" width="420" height="324" alt="" loading="lazy" decoding="async"></span>
       <a class="brand" href="#top"><b>B. THANU PILLAI &amp; CO.</b><small>CHARTERED ACCOUNTANTS</small></a>
       <nav aria-label="Footer">
         <a href="#practice">Practice</a><a href="#services">Services</a><a href="#representation">Representation</a><a href="#calendar">Calendar</a><a href="#partners">Partners</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
@@ -985,6 +1017,21 @@ ul{margin:0;padding:0;list-style:none}
   var journey=d.querySelector('[data-journey]');
   var steps=journey?journey.querySelectorAll('li'):[];
   var track=journey?journey.querySelector('.track'):null;
+  var stmt=d.querySelector('[data-words]'), words=stmt&&!reduce?stmt.querySelectorAll('span'):[], litN=-1;
+  if(stmt&&reduce) stmt.querySelectorAll('span').forEach(function(w){w.classList.add('lit');});
+  var J={len:0,offs:[]};
+  function layoutTrack(){
+    if(!journey) return;
+    var a=steps[0].getBoundingClientRect(), z=steps[steps.length-1].getBoundingClientRect(), jr=journey.getBoundingClientRect();
+    J.vertical=Math.abs(z.top-a.top)>Math.abs(z.left-a.left);
+    J.offs=[].map.call(steps,function(li){var b=li.getBoundingClientRect();return J.vertical?b.top-a.top:b.left-a.left;});
+    J.len=J.offs[J.offs.length-1]||1;
+    var st=track.style;
+    st.left=(a.left-jr.left+9)+'px'; st.top=(a.top-jr.top+9)+'px';
+    st.width=J.vertical?'1px':J.len+'px'; st.height=J.vertical?J.len+'px':'1px';
+  }
+  window.addEventListener('resize',function(){J.len=0;requestAnimationFrame(onScroll);});
+  if(d.fonts&&d.fonts.ready) d.fonts.ready.then(function(){J.len=0;onScroll();});
   function onScroll(){
     var y=window.scrollY;
     hdr.classList.toggle('scrolled',y>20);
@@ -992,10 +1039,19 @@ ul{margin:0;padding:0;list-style:none}
     lastY=y;
     if(!reduce&&parallax&&y<window.innerHeight*1.2){parallax.style.transform='translate3d(0,'+(y*.12).toFixed(1)+'px,0)';}
     if(journey){
-      var r=journey.getBoundingClientRect(), vh=window.innerHeight;
-      var p=Math.min(1,Math.max(0,(vh*.75-r.top)/(r.height+vh*.15)));
-      track.style.setProperty('--p',p.toFixed(3));
-      steps.forEach(function(li,i){li.classList.toggle('on',p>=i/(steps.length-1)-.02||(i===0&&p>0));});
+      var vh=window.innerHeight, fill;
+      if(!J.len) layoutTrack();
+      var f0=steps[0].getBoundingClientRect();
+      if(J.vertical) fill=vh*.62-(f0.top+9);                       // fills as each dot passes the reading line
+      else fill=(vh*.85-f0.top)/(vh*.5)*J.len;                       // fills over half a screen of scrolling
+      fill=Math.min(J.len,Math.max(0,fill));
+      track.style.setProperty('--p',(fill/J.len).toFixed(4));
+      steps.forEach(function(li,i){li.classList.toggle('on',fill>0&&J.offs[i]<=fill+1);});
+    }
+    if(words.length){
+      var sr=stmt.getBoundingClientRect(), vh2=window.innerHeight;
+      var k=Math.round(Math.min(1,Math.max(0,(vh2*.85-sr.top)/(vh2*.6)))*words.length);
+      if(k!==litN){for(var w=0;w<words.length;w++) words[w].classList.toggle('lit',w<k); litN=k;}
     }
     ticking=false;
   }
