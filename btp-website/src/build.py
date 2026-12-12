@@ -95,8 +95,8 @@ def firm_node(full=False):
             {"@type": "City", "name": "Marthandam"}, {"@type": "City", "name": "Thuckalay"}, {"@type": "City", "name": "Colachel"},
             {"@type": "City", "name": "Kuzhithurai"}, {"@type": "State", "name": "Tamil Nadu"}, {"@type": "Country", "name": "India"}],
         "employee": [
-            {"@type": "Person", "name": "A. Kulathooran Pillai", "jobTitle": "Partner", "honorificSuffix": "FCA"},
-            {"@type": "Person", "name": "Padhmanabhan Ramesh", "jobTitle": "Partner", "honorificSuffix": "FCA"}],
+            {"@type": "Person", "name": "A. Kulathooran Pillai", "jobTitle": "Partner", "honorificPrefix": "CA.", "honorificSuffix": "FCA"},
+            {"@type": "Person", "name": "Padhmanabhan Ramesh", "jobTitle": "Partner", "honorificPrefix": "CA.", "honorificSuffix": "FCA"}],
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services", "itemListElement": [
             {"@type": "OfferCatalog", "name": g["name"], "url": "%s/services/%s/" % (SITE, g["slug"]),
              "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": it["label"]}} for it in items_of(g)]}

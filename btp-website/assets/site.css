@@ -230,7 +230,7 @@ ul{margin:0;padding:0;list-style:none}
 .medal{width:clamp(108px,12vw,140px);aspect-ratio:1;position:relative;display:grid;place-items:center;color:var(--ink)}
 .medal svg{position:absolute;inset:0;width:100%;height:100%}
 .medal span{position:relative;width:62%;aspect-ratio:1;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:600 1.35rem/1 var(--caps);letter-spacing:.06em}
-.partner h3{font-size:clamp(1.7rem,2.6vw,2.3rem)}
+.partner h3{font-size:clamp(1.6rem,2.2vw,2.05rem);text-wrap:balance}
 .partner .role{font:600 .66rem/1 var(--caps);letter-spacing:.24em;color:var(--brass);margin:.7rem 0 1rem}
 .partner p{color:var(--muted);font-size:.95rem}
 .founder{margin-top:1.5rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;padding:1.6rem 2rem;border-radius:18px;border:1px dashed var(--rule)}
