@@ -63,7 +63,7 @@ Checked against the **Code of Ethics, 2026, Volume I**: Clause (6) on solicitati
 | Catch words, monogram | No slogans or monogram. The firm name is set as plain text, and the founder's portrait is shown as a portrait, not as a brand mark. | 3.1.3 G; Use of Logo, 2.14.1.7(xvii) |
 | Claims | Factual only. No "best", "top", "leading" or comparisons. | 3.1.3 A–C |
 | Client names, testimonials, fees, awards, media, ISO | None | 3.1.3 E, F; 3.3.7(xiii) (client names only with consent) |
-| Service explanations, FAQs, due-date calendar | Included as professional information, with a note that it is general and not advice | 3.3.10: articles and professional information permitted |
+| Service explanations and FAQs | Included as professional information, with a note that it is general and not advice | 3.3.10: articles and professional information permitted |
 | External links | ICAI and government portals only (income tax, GST, TRACES, MCA) | 3.3.18 |
 | CA India logo | Slot in the header, shown once the official file is added | 3.2.1(B)(x) |
 | Partner photos | Initials for now; passport-style photographs are permitted | 3.3.9 |

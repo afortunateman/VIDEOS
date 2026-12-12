@@ -216,7 +216,7 @@ def footer(depth, home=False):
     base = "" if home else (r or "./")
     nav = "".join('<a href="%s#%s">%s</a>' % (base, a, n) for a, n in
                   [("practice", "The Firm"), ("services", "Services"), ("representation", "Representation"), ("forms", "Forms"),
-                   ("calendar", "Calendar"), ("partners", "Partners"), ("faq", "FAQ"), ("contact", "Contact")])
+                   ("partners", "Partners"), ("faq", "FAQ"), ("contact", "Contact")])
     svc = "".join('<li><a href="%s">%s</a></li>' % (svc_url(depth, g["slug"]), e(g["name"])) for g in GROUPS)
     links = "".join('<li><a href="%s" target="_blank" rel="noopener noreferrer">%s%s</a></li>' % (u, e(n), EXT) for u, n in LINKS)
     return f"""

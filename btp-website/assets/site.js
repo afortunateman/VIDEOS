@@ -104,52 +104,6 @@
   }
   window.addEventListener('hashchange',openHash);
 
-  /* ---------- compliance calendar ---------- */
-  var M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-  function rules(y){
-    var out=[];
-    for(var m=0;m<12;m++){
-      if(m!==3) out.push([y,m,7,'TDS / TCS deposit','Tax deducted or collected in the previous month']);
-      out.push([y,m,11,'GSTR-1','Outward supplies, monthly filers']);
-      out.push([y,m,15,'PF & ESI contributions','Contributions for the previous month']);
-      out.push([y,m,20,'GSTR-3B','Summary return and tax payment, monthly filers']);
-      if(m%3===0){
-        out.push([y,m,13,'GSTR-1 (QRMP)','Outward supplies, quarterly filers']);
-        out.push([y,m,18,'CMP-08','Composition dealers: quarterly statement and payment']);
-        out.push([y,m,22,'GSTR-3B (QRMP)','Quarterly filers in Tamil Nadu and other Category X states']);
-      }
-    }
-    out.push([y,3,30,'TDS deposit for March','Tax deducted in March of the previous year'],
-      [y,3,30,'GSTR-4','Annual return for composition dealers'],
-      [y,4,30,'LLP Form 11','Annual return of LLPs'],
-      [y,4,31,'TDS / TCS returns: Q4','January to March quarter'],
-      [y,5,15,'Advance tax: 1st instalment','15% of estimated tax. Also the due date for issuing Form 16'],
-      [y,6,31,'ITR: individuals & HUFs','Returns not involving business or profession (ITR-1 / ITR-2), and TDS / TCS returns for Q1'],
-      [y,7,31,'ITR: business, non-audit','Business or professional income not subject to tax audit'],
-      [y,8,15,'Advance tax: 2nd instalment','45% of estimated tax, cumulative'],
-      [y,8,30,'Tax audit report','Accounts subject to tax audit'],
-      [y,9,30,'LLP Form 8','Statement of account and solvency'],
-      [y,9,31,'ITR: audit cases','Returns of assessees subject to audit, and TDS / TCS returns for Q2'],
-      [y,11,15,'Advance tax: 3rd instalment','75% of estimated tax, cumulative'],
-      [y,11,31,'GSTR-9 / 9C · Belated ITR','GST annual return and reconciliation; last date for belated or revised income-tax returns'],
-      [y,0,31,'TDS / TCS returns: Q3','October to December quarter'],
-      [y,2,15,'Advance tax: final instalment','100% of estimated tax. Also the last date for presumptive-scheme taxpayers']);
-    return out;
-  }
-  function calendar(){
-  var list=d.getElementById('cal-list');
-  if(list){
-    var now=new Date(); now.setHours(0,0,0,0);
-    var all=rules(now.getFullYear()).concat(rules(now.getFullYear()+1)).map(function(r){return {date:new Date(r[0],r[1],r[2]),t:r[3],s:r[4]};})
-      .filter(function(e){return e.date>=now;}).sort(function(a,b){return a.date-b.date;}).slice(0,6);
-    list.innerHTML=all.map(function(e){
-      var days=Math.round((e.date-now)/864e5);
-      var label=days===0?'Today':days===1?'Tomorrow':'In '+days+' days';
-      return '<li><div class="cal-date"><b>'+e.date.getDate()+'</b><span>'+M[e.date.getMonth()]+' '+String(e.date.getFullYear()).slice(2)+'</span></div><div><h3>'+e.t.replace(/&/g,'&amp;')+'</h3><p>'+e.s+'</p></div><span class="cal-in'+(days<=5?' soon':'')+'">'+label+'</span></li>';
-    }).join('');
-  }
-  }
-
   function init(){
     observers.forEach(function(o){o.disconnect();}); observers=[];
     P={litN:-1}; J={len:0,offs:[]};
@@ -201,7 +155,6 @@
       d.querySelectorAll('[data-fpanel]').forEach(function(pn){pn.classList.toggle('on',pn.getAttribute('data-fpanel')===t.getAttribute('data-ftab'));});
     });});
 
-    calendar();
     d.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear();});
     lastY=window.scrollY; onScroll();
   }

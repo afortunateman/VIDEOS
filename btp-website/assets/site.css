@@ -221,19 +221,6 @@ ul{margin:0;padding:0;list-style:none}
 .serve-grid li:hover .num{color:#C9B68C}
 .serve-grid b{font:600 1.45rem/1.15 var(--serif)}
 
-/* ---------- calendar ---------- */
-.cal{background:var(--card);border-block:1px solid var(--rule)}
-.cal-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2.5rem,6vw,6rem);align-items:start}
-.cal-grid .h2{margin:1.4rem 0 1.4rem}
-.cal-list li{display:grid;grid-template-columns:5.2rem 1fr auto;gap:1.4rem;align-items:center;padding:1.25rem 0;border-top:1px solid var(--rule)}
-.cal-list li:last-child{border-bottom:1px solid var(--rule)}
-.cal-date{text-align:center;border:1px solid var(--rule);border-radius:10px;padding:.55rem 0 .6rem;background:var(--paper)}
-.cal-date b{display:block;font:600 2rem/1 var(--serif)}
-.cal-date span{font:600 .6rem/1 var(--caps);letter-spacing:.2em;color:var(--muted)}
-.cal-list h3{font:600 1.05rem/1.3 var(--sans);letter-spacing:-.005em}
-.cal-list p{font-size:.88rem;color:var(--muted)}
-.cal-in{font-size:.76rem;font-weight:600;padding:.4rem .7rem;border-radius:99px;background:var(--paper-2);white-space:nowrap}
-.cal-in.soon{background:var(--ink);color:var(--paper)}
 .fine{font-size:.8rem;color:var(--muted);margin-top:1.2rem}
 
 /* ---------- partners ---------- */
@@ -345,7 +332,7 @@ ul{margin:0;padding:0;list-style:none}
   .hero .btns{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
   .hero .btns .btn{justify-content:center;padding:.95rem .8rem;font-size:.92rem}
   .scroll-cue{display:none}
-  .practice-grid,.rep-top,.cal-grid,.contact-card,.faq-grid{grid-template-columns:1fr}
+  .practice-grid,.rep-top,.contact-card,.faq-grid{grid-template-columns:1fr}
   .principles{grid-template-columns:1fr}
   .principles>div,.principles>div+div{padding:1.8rem 0;border-left:0;border-bottom:1px solid var(--rule)}
   .svc-btn{grid-template-columns:2.6rem 1fr 2.75rem;gap:1rem}
@@ -373,8 +360,6 @@ ul{margin:0;padding:0;list-style:none}
   .partner{grid-template-columns:1fr}
   .founder{grid-template-columns:1fr}
   .svc-body ul,.svc-note{padding-left:0}
-  .cal-list li{grid-template-columns:4.4rem 1fr}
-  .cal-in{grid-column:2;justify-self:start}
   .hdr .wrap{height:68px}
   .brand small{letter-spacing:.26em}
 }
