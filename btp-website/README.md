@@ -18,7 +18,7 @@ Deploy by uploading the folder to any static host, such as Cloudflare Pages, Net
 ## Before going live
 
 1. **Domain.** Replace `https://www.example.in` in `index.html` (canonical, og tags, schema), `robots.txt` and `sitemap.xml`. ICAI expects the domain to reflect the firm's name, e.g. `bthanupillai.in`.
-2. **Contact details.** Confirmed by the firm: landlines 04652 231306 / 227820, mobile +91 88706 41203, email akulathooran@yahoo.co.in (primary) and bthanupillaiandco@gmail.com (secondary), hours Monday to Saturday, 10 am – 6 pm. Use exactly these on Google Business Profile and every directory. Justdial still shows an old Atchankulam address and should be corrected.
+2. **Contact details.** Confirmed by the firm: 18 (Upstairs), Malik Mahal, North Car Street, Opp. Dr. Natesan Hospital, Near Head Post Office, Nagercoil 629001; landlines 04652 231306 / 227820, mobile +91 88706 41203, email akulathooran@yahoo.co.in (primary) and bthanupillaiandco@gmail.com (secondary), hours Monday to Saturday, 10 am – 6 pm. Use exactly these on Google Business Profile and every directory. Justdial still shows an old Atchankulam address and should be corrected.
 3. **Founder caption.** The page names B. Thanu Pillai as the founder in the portrait. Confirm this is correct.
 4. **Partner bios.** Both partners currently share a generic line. Add each partner's own areas of work and year of qualifying (factual only). Passport-size photographs are permitted and can replace the initials.
 5. **Firm Registration Number (FRN).** Good practice to show in the footer.
