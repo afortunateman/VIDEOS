@@ -84,6 +84,7 @@ def firm_node(full=False):
         "url": SITE + "/",
         "image": SITE + "/assets/og-image.jpg",
         "telephone": "+91-4652-231306",
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=B.+Thanu+Pillai+%26+Co.%2C+Chartered+Accountants%2C+Nagercoil",
         "email": "akulathooran@yahoo.co.in",
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
