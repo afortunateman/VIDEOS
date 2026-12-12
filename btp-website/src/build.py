@@ -446,7 +446,7 @@ def build_home():
 {lis}
         </ul>
       </div>""")
-    main = HOME.replace("{{GROUPS}}", str(len(GROUPS))).replace("{{SERVICES}}", str(sum(len(items_of(g)) for g in GROUPS)))
+    main = HOME
     main = re.sub(r"<!-- SERVICES:START -->.*?<!-- SERVICES:END -->",
                   lambda m: "<!-- SERVICES:START -->\n" + "\n\n".join(acc) + "\n<!-- SERVICES:END -->", main, flags=re.S)
     main = re.sub(r"<!-- FORUMS:START -->.*?<!-- FORUMS:END -->",
