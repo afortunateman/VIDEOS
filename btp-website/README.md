@@ -37,7 +37,6 @@ Deploy by connecting the repository to Cloudflare Pages or Netlify, with the `bt
 4. **Permitted particulars not yet shown** (Code 3.2.1(B) and 3.3.7). Optional: Firm Registration Number, year of establishment, number of partners, each partner's year of qualifying and areas of experience, passport-style photographs, peer review status.
 5. **Founder caption.** The page names B. Thanu Pillai as the founder in the portrait. Confirm this is correct.
 6. **Read every service page.** The content is general professional information written to be accurate as of December 2026, avoiding rates and thresholds that change often. A partner should read each page and strike anything the firm does not do.
-7. **CA India logo.** Save the official file, unaltered, as `assets/ca-india.png`. It appears in the header automatically.
 
 ## SEO: ranking for services in Nagercoil
 
@@ -65,7 +64,7 @@ Checked against the **Code of Ethics, 2026, Volume I**: Clause (6) on solicitati
 | Client names, testimonials, fees, awards, media, ISO | None | 3.1.3 E, F; 3.3.7(xiii) (client names only with consent) |
 | Service explanations and FAQs | Included as professional information, with a note that it is general and not advice | 3.3.10: articles and professional information permitted |
 | External links | ICAI and government portals only (income tax, GST, TRACES, MCA) | 3.3.18 |
-| CA India logo | Slot in the header, shown once the official file is added | 3.2.1(B)(x) |
+| CA India logo | In the header. Official artwork from ICAI's logo PDF (icai.org/post/2167), unaltered, on its white background as the 2023 logo guidelines require | 3.2.1(B)(x) |
 | Partner photos | Initials for now; passport-style photographs are permitted | 3.3.9 |
 | Disclaimer | In the footer of every page | Good practice |
 | Litigation | Framed as representation before IT and GST authorities, CIT(A), ITAT and GSTAT | CAs are authorised representatives there. High Court and Supreme Court matters are conducted by advocates. |
