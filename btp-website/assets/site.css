@@ -52,6 +52,8 @@ ul{margin:0;padding:0;list-style:none}
 .brand small{display:flex;align-items:center;gap:.45rem;margin-top:.42rem;font:500 .5rem/1 var(--caps);letter-spacing:.34em;color:var(--ink-2)}
 .brand small::before,.brand small::after{content:"";width:1.1rem;height:1px;background:currentColor;opacity:.7}
 .hdr .brand{margin-right:auto}
+.brand .estd{display:block;margin-top:.38rem;font:600 .46rem/1 var(--caps);font-style:normal;letter-spacing:.34em;color:var(--brass)}
+.ftr .brand .estd{font-size:.56rem;margin-top:.55rem;color:#C9B68C;opacity:.85}
 .ca-mark{display:flex;align-items:center;padding-right:1.1rem;border-right:1px solid var(--rule);height:44px;margin-right:1.1rem;flex:none}
 .ca-mark img{height:44px;width:auto;box-shadow:0 0 0 1px rgba(14,29,63,.06)}
 .nav{display:flex;gap:2.2rem;align-items:center}
@@ -315,6 +317,7 @@ ul{margin:0;padding:0;list-style:none}
 /* ---------- mobile menu ---------- */
 @media (max-width:960px){
   .menu-btn{display:block}
+  .k-estd{display:none}
   .ca-mark{height:38px;padding-right:.8rem;margin-right:.8rem}
   .ca-mark img{height:38px}
   .nav{position:fixed;inset:0;background:var(--paper);flex-direction:column;justify-content:center;gap:1.4rem;opacity:0;visibility:hidden;transition:opacity .45s var(--ease),visibility .45s}

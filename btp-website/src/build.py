@@ -79,6 +79,7 @@ def firm_node(full=False):
         "@type": "AccountingService",
         "@id": SITE + "/#firm",
         "name": FIRM,
+        "foundingDate": "1977",
         "alternateName": "B Thanu Pillai and Co, Chartered Accountants",
         "description": "Firm of Chartered Accountants in Nagercoil, Kanyakumari District, Tamil Nadu, serving clients across India and NRIs abroad: audit, income tax, GST, TDS, accounting, project reports, certification and representation before tax authorities.",
         "url": SITE + "/",
@@ -190,6 +191,7 @@ def header(depth, home=False):
     <a class="brand" href="{top}" aria-label="B. Thanu Pillai &amp; Co., Chartered Accountants: {label}">
       <b>B. THANU PILLAI &amp; CO.</b>
       <small>CHARTERED ACCOUNTANTS</small>
+      <i class="estd">ESTD. 1977</i>
     </a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Primary">
@@ -225,7 +227,7 @@ def footer(depth, home=False):
   <div class="wrap">
     <div class="ftr-top">
       <span class="ftr-badge"><img src="{r}assets/emblem-sm.webp" width="420" height="324" alt="" loading="lazy" decoding="async"></span>
-      <a class="brand" href="{'#top' if home else (r or './')}"><b>B. THANU PILLAI &amp; CO.</b><small>CHARTERED ACCOUNTANTS</small></a>
+      <a class="brand" href="{'#top' if home else (r or './')}"><b>B. THANU PILLAI &amp; CO.</b><small>CHARTERED ACCOUNTANTS</small><i class="estd">ESTD. 1977</i></a>
       <nav aria-label="Footer">{nav}</nav>
     </div>
     <div class="ftr-links ftr-svc">
