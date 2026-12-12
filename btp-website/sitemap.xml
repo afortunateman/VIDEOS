@@ -1,4 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.example.in/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/audit/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/income-tax/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/capital-gains-and-investments/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/nri-and-international-taxation/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/gst/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/tds-tcs-and-payroll/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/accounting-and-bookkeeping/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/project-reports-and-cma-data/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/certification/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/company-and-llp/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/trusts-and-ngos/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/business-advisory/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/tax-representation/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/tax-audit/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/gst-audit/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/company-audit/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/income-tax-return-filing/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/tax-planning/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/capital-gains-tax/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/fo-trading-tax/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/nri-taxation/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/dtaa-foreign-tax-credit/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/form-15ca-15cb/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/gst-registration/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/gst-return-filing/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/gst-refund/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/tds-return-filing/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/project-report/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/cma-data/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/net-worth-certificate/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/company-registration/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/llp-registration/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/roc-annual-filing/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/trust-registration/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/income-tax-notice/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/scrutiny-assessment/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/search-and-seizure/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/income-tax-penalty/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/income-tax-appeal/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/itat-appeal/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/gst-notice/</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://www.example.in/services/gst-appeal/</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>
