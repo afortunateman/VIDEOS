@@ -146,7 +146,7 @@ def head(title, desc, path, depth, schema, preload_hero=False):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<meta name="theme-color" content="#0E1D3F">
+<meta name="theme-color" content="#F7F6F2">
 <meta name="color-scheme" content="light only">
 <meta name="geo.region" content="IN-TN">
 <meta name="geo.placename" content="Nagercoil, Kanyakumari District">
@@ -185,11 +185,11 @@ def header(depth, home=False):
     return f"""
 <header class="hdr" id="top">
   <div class="wrap">
+    <span class="ca-mark"><img src="{r}assets/ca-india.svg" width="52" height="40" alt="CA India logo"></span>
     <a class="brand" href="{top}" aria-label="B. Thanu Pillai &amp; Co., Chartered Accountants: {label}">
       <b>B. THANU PILLAI &amp; CO.</b>
       <small>CHARTERED ACCOUNTANTS</small>
     </a>
-    <span class="ca-mark"><img src="{r}assets/ca-india.svg" width="52" height="40" alt="CA India logo"></span>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Primary">
       <a href="{sec('practice')}">The Firm</a>
