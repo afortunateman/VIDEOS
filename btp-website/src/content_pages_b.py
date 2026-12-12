@@ -169,8 +169,8 @@ PAGES_B = {
              "filing of the LLP agreement with the Registrar in Form 3 within thirty days of incorporation."],
         ]),
         ("Annual compliance of an LLP", [
-            ["Form 11 (annual return): by 30 May;",
-             "Form 8 (statement of account and solvency): by 30 October;",
+            ["Form 11: annual return;",
+             "Form 8: statement of account and solvency;",
              "audit of accounts where turnover or contribution exceeds the limits in the LLP rules;",
              "income-tax return, and tax audit where applicable."],
         ]),
@@ -197,17 +197,20 @@ PAGES_B = {
     lead="Every company and LLP must file its financial statements and annual return with the Registrar of Companies each year, whether or not it has carried on business. B. Thanu Pillai & Co., Chartered Accountants, Nagercoil, prepares and files the annual ROC returns of companies and LLPs.",
     sections=[
         ("Annual filings of a company", [
-            ["Annual general meeting: within six months of the end of the financial year, and not later than 30 September (the first AGM within nine months of the end of the first financial year);",
-             "Form AOC-4: financial statements, within thirty days of the AGM;",
-             "Form MGT-7 or MGT-7A (for small companies and one-person companies): annual return, within sixty days of the AGM;",
-             "Form ADT-1: intimation of appointment of auditor, within fifteen days of the meeting;",
-             "Form DPT-3: return of deposits and outstanding receipts not treated as deposits, by 30 June;",
+            ["Annual general meeting, at which the audited financial statements are adopted;",
+             "Form AOC-4: financial statements;",
+             "Form MGT-7 or MGT-7A (for small companies and one-person companies): annual return;",
+             "Form ADT-1: intimation of appointment of auditor;",
+             "Form DPT-3: return of deposits and outstanding receipts not treated as deposits;",
              "Form MSME-1: half-yearly return of amounts due to micro and small enterprises, where applicable;",
              "Director KYC: now required once every three financial years, with changes in details reported within the time allowed."],
         ]),
         ("Annual filings of an LLP", [
-            ["Form 11: annual return, by 30 May;",
-             "Form 8: statement of account and solvency, by 30 October."],
+            ["Form 11: annual return;",
+             "Form 8: statement of account and solvency."],
+        ]),
+        ("Due dates", [
+            "Each filing must be made within the time prescribed under the Companies Act or the LLP Act and the rules made under them, counted from the end of the financial year or from the date of the annual general meeting.",
         ]),
         ("Consequences of non-filing", [
             "Late filing attracts additional fees for each day of delay. Continued failure to file can lead to penalties, disqualification of directors and, ultimately, the company or LLP being struck off the register. We maintain a calendar of each client's due dates and prepare the filings with the audited accounts.",

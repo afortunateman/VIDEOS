@@ -30,8 +30,8 @@ PAGES_A = {
              "the tax deduction and collection position, and the quantitative details of goods traded or manufactured where applicable;",
              "losses brought forward and other particulars needed to compute income."],
         ]),
-        ("Due date and consequences of delay", [
-            "For businesses and professions whose accounts are subject to tax audit, the report is generally due one month before the due date of the return. For assessment year 2026-27 the report is due by 30 September and the return by 31 October, unless extended by the CBDT.",
+        ("Timing and consequences of delay", [
+            "For businesses and professions whose accounts are subject to tax audit, the report must be furnished before the due date of the return, within the time prescribed by law and any extension notified by the CBDT.",
             "Failure to get the accounts audited, or to furnish the report in time, can attract a penalty. The report must therefore be planned for well before the due date.",
         ]),
         ("How B. Thanu Pillai & Co. conducts the audit", [
@@ -61,7 +61,7 @@ PAGES_A = {
     sections=[
         ("Annual return and reconciliation statement (GSTR-9 and GSTR-9C)", [
             "Every regular taxpayer files an annual return in Form GSTR-9, summarising the outward supplies, input tax credit and tax paid for the financial year. Filing GSTR-9 is optional for taxpayers below the turnover limit notified by the Government.",
-            "Taxpayers whose aggregate turnover exceeds the notified limit (currently ₹5 crore) must also file a reconciliation statement in Form GSTR-9C, which reconciles the figures in the annual return with the audited financial statements. Since the 2020-21 financial year, GSTR-9C is self-certified by the taxpayer; it was earlier required to be certified by a Chartered Accountant or Cost Accountant. Both forms are due by 31 December following the end of the financial year.",
+            "Taxpayers whose aggregate turnover exceeds the notified limit must also file a reconciliation statement in Form GSTR-9C, which reconciles the figures in the annual return with the audited financial statements. Since the 2020-21 financial year, GSTR-9C is self-certified by the taxpayer; it was earlier required to be certified by a Chartered Accountant or Cost Accountant. Both forms are filed once a year, after the end of the financial year, within the time prescribed by law.",
             "Although certification is no longer required, the reconciliation remains the point at which differences between the books and the returns come to light. We prepare GSTR-9 and GSTR-9C from the books and the returns and advise on the treatment of any differences before filing.",
         ]),
         ("Audits by the GST department", [
@@ -81,8 +81,8 @@ PAGES_A = {
     faqs=[
         ("Is a GST audit by a Chartered Accountant still compulsory?",
          "The requirement for GST accounts to be audited by a Chartered Accountant or Cost Accountant was removed with effect from the 2020-21 financial year. Taxpayers above the notified turnover now file a self-certified reconciliation statement in GSTR-9C. Departmental audits and special audits continue under the GST law."),
-        ("What is the due date for GSTR-9 and GSTR-9C?",
-         "31 December following the end of the financial year, unless extended by the Government."),
+        ("When are GSTR-9 and GSTR-9C filed?",
+         "Once a year, after the end of the financial year, within the time prescribed under the GST law and any extension notified by the Government."),
         ("What happens after a departmental audit?",
          "The findings are communicated in Form GST ADT-02. Where tax is found to be short paid, the taxpayer may pay it voluntarily or the department may issue a show cause notice."),
     ],
@@ -151,12 +151,9 @@ PAGES_A = {
              "ITR-6: companies;",
              "ITR-7: trusts, institutions and other persons required to file under the exemption provisions."],
         ]),
-        ("Due dates for assessment year 2026-27", [
-            ["31 July 2026: individuals and HUFs without business or professional income;",
-             "31 August 2026: business or professional income not subject to tax audit;",
-             "31 October 2026: cases subject to audit;",
-             "31 December 2026: belated and revised returns."],
-            "These dates may be extended by the CBDT. A return filed after the due date attracts a late fee and interest, and certain losses cannot then be carried forward.",
+        ("When the return is due", [
+            "The due date depends on the class of taxpayer. It falls earliest for individuals and HUFs without business or professional income, later for business and professional income, and later still for cases subject to tax audit. Belated and revised returns can be filed within a further period allowed by law, and the CBDT may extend the dates in any year.",
+            "A return filed after the due date attracts a late fee and interest, and certain losses cannot then be carried forward. We track the dates for each client and file well before them.",
         ]),
         ("How we prepare the return", [
             ["collection of documents: salary certificates, bank statements, capital gains statements and proof of deductions;",
@@ -448,12 +445,12 @@ PAGES_A = {
     h1="GST return filing",
     lead="Every registered person must file GST returns reporting outward supplies, input tax credit and tax paid. B. Thanu Pillai & Co., Chartered Accountants, Nagercoil, prepares and files GST returns for monthly filers, quarterly (QRMP) filers and composition taxpayers, with reconciliation of input tax credit.",
     sections=[
-        ("Principal returns and due dates", [
-            ["GSTR-1 (statement of outward supplies): 11th of the following month for monthly filers; 13th of the month after the quarter under QRMP, with the optional Invoice Furnishing Facility in the first two months;",
-             "GSTR-3B (summary return and payment of tax): 20th of the following month for monthly filers; 22nd of the month after the quarter for QRMP filers in Tamil Nadu and the other states in that group;",
-             "CMP-08 (composition taxpayers): 18th of the month after the quarter, with the annual return GSTR-4 by 30 April;",
-             "GSTR-9 annual return and GSTR-9C reconciliation statement: 31 December following the financial year."],
-            "Due dates may be extended by notification. Late filing attracts late fees, and interest is payable on tax paid late.",
+        ("Principal returns", [
+            ["GSTR-1: statement of outward supplies, filed monthly, or quarterly under the QRMP scheme with the optional Invoice Furnishing Facility in the other months;",
+             "GSTR-3B: summary return and payment of tax, filed monthly, or quarterly under the QRMP scheme;",
+             "CMP-08 and GSTR-4: quarterly statement and annual return of composition taxpayers;",
+             "GSTR-9 and GSTR-9C: annual return and reconciliation statement."],
+            "Each return has a due date prescribed under the GST law, which the Government may extend by notification. Late filing attracts late fees, and interest is payable on tax paid late.",
         ]),
         ("Input tax credit reconciliation", [
             "Input tax credit can be claimed only on invoices that the supplier has reported and that appear in the recipient's GSTR-2B, and only where the other conditions of the law are met. Each month we reconcile the purchase register with GSTR-2B, follow up suppliers who have not reported invoices, and claim credit accordingly.",
@@ -525,8 +522,8 @@ PAGES_A = {
              "Form 143 (formerly Form 27EQ): tax collected at source."],
             "The forms were renumbered by the Income-tax Rules, 2026. Statements for earlier periods continue in the earlier forms.",
         ]),
-        ("Due dates", [
-            "Tax deducted is generally deposited by the 7th of the following month (for March, by 30 April). The quarterly statements are generally due by 31 July, 31 October, 31 January and 31 May for the quarters ending June, September, December and March respectively. A late fee applies for each day of delay, and a penalty may be levied in certain cases.",
+        ("Deposit and filing", [
+            "Tax deducted is deposited monthly, and the statements are filed quarterly, within the times prescribed under the Income-tax Rules. A late fee applies for each day of delay, and a penalty may be levied in certain cases.",
         ]),
         ("TDS certificates", [
             "After the statement is processed, certificates are downloaded from TRACES and issued to the payees: Form 130 (formerly Form 16) to employees, annually, and Form 131 (formerly Form 16A) to other payees, quarterly.",
